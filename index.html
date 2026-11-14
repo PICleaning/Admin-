@@ -1795,6 +1795,41 @@
     .lp-tr { grid-template-columns:minmax(0,1fr) 74px 58px 44px; gap:8px; padding:0 12px; }
     .lp-tr > :nth-child(2) { display:none; }
   }
+
+  /* ══ SHIFTS (v3.2.0) ══ */
+  .sh-daybar { display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+  .sh-day { min-height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--line-strong, rgba(255,255,255,0.12)); background:transparent; color:var(--white-muted); font-family:'Inter',sans-serif; font-size:13px; font-weight:500; cursor:pointer; }
+  .sh-day.active { background:var(--gold); border-color:var(--gold); color:var(--navy); font-weight:600; }
+  .sh-date { flex:1; min-width:140px; min-height:40px !important; }
+  .sh-summary { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--white-muted); margin:2px 0 12px; }
+  .sh-summary strong { color:var(--white); font-weight:600; }
+  .sh-card.open { border-left:3px solid var(--st-done, #5FD08E) !important; }
+  .sh-card.stale { border-left-color:var(--st-soon, #E9B04F) !important; }
+  .sh-id { font-weight:400; color:var(--white-muted); }
+  .sh-badge { flex-shrink:0; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:600; border:1px solid var(--line-strong, rgba(255,255,255,0.12)); color:var(--white-muted); }
+  .sh-badge.live { color:var(--st-done, #5FD08E); border-color:rgba(95,208,142,0.4); background:rgba(95,208,142,0.08); }
+  .sh-badge.warn { color:var(--st-soon, #E9B04F); border-color:rgba(233,176,79,0.45); background:rgba(233,176,79,0.08); }
+  .sh-times { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:4px 0 10px; }
+  .sh-times > div { display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .sh-k { font-size:11px; color:var(--white-muted); }
+  .sh-v { font-size:14px; font-weight:600; color:var(--white); font-variant-numeric:tabular-nums; }
+  .sh-loc-line { display:flex; gap:8px; font-size:12px; line-height:1.5; margin-bottom:4px; }
+  .sh-loc-line .sh-k { flex-shrink:0; width:62px; }
+  .sh-loc-text { color:var(--white); min-width:0; overflow-wrap:anywhere; }
+  .sh-map { color:var(--gold-light); margin-left:6px; white-space:nowrap; }
+  .sh-warn { color:var(--st-soon, #E9B04F); }
+  .sh-flags { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 2px; }
+  .sh-flags span { font-size:11px; padding:2px 8px; border-radius:6px; background:rgba(255,255,255,0.05); color:var(--white-muted); }
+  .sh-actions { display:flex; gap:8px; margin-top:10px; }
+  .sh-actions .jd-card-log-btn { flex:1; min-height:40px; }
+  .sh-actions .sh-primary { background:var(--gold); border-color:var(--gold); color:var(--navy); }
+  .sh-loc { display:flex; gap:8px; }
+  .sh-loc .field-input { flex:1; min-width:0; }
+  .sh-find { flex-shrink:0; min-width:64px; min-height:44px; border-radius:10px; border:1px solid rgba(201,168,76,0.4); background:rgba(201,168,76,0.1); color:var(--gold-light); font-family:'Inter',sans-serif; font-size:13px; font-weight:600; cursor:pointer; }
+  .sh-loc-res { font-size:11px; color:var(--white-muted); margin-top:6px; min-height:14px; line-height:1.5; overflow-wrap:anywhere; }
+  .sh-break-group { max-width:120px; }
+  .sh-link { display:block; margin:18px auto 0; background:none; border:none; color:var(--white-muted); font-family:'Inter',sans-serif; font-size:12px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:10px; }
+  #shModal [hidden], #panel-shifts [hidden] { display:none !important; }
 </style>
 </head>
 <body>
@@ -1805,7 +1840,7 @@
   <div class="sp-title">Pi Admin</div>
   <div class="sp-sub">Pi Cleaning Services</div>
   <div class="sp-line"><span></span></div>
-  <div class="splash-version">v3.1.5</div>
+  <div class="splash-version">v3.2.0</div>
 </div>
 
 <!-- Overlay for drawer -->
@@ -1833,6 +1868,14 @@
           <div class="nav-item-sub">Track active employees in real time</div>
         </div>
         <span class="soon-badge">Coming soon</span>
+      </button>
+      <button class="drawer-nav-item" id="tab-shifts" onclick="switchDrawerTab('shifts')">
+        <span class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div class="nav-item-text">
+          <div class="nav-item-label">Shifts</div>
+          <div class="nav-item-sub">Clock employees in or out &amp; fix times</div>
+        </div>
+        <span class="nav-item-arrow">›</span>
       </button>
       <button class="drawer-nav-item" id="tab-prospects" onclick="switchDrawerTab('prospects')">
         <span class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span>
@@ -1886,7 +1929,7 @@
         <span class="nav-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span>
         <div class="nav-item-text">
           <div class="nav-item-label">New Features</div>
-          <div class="nav-item-sub">What's new in v3.1.5</div>
+          <div class="nav-item-sub">What's new in v3.2.0</div>
         </div>
         <span class="new-feature-badge">NEW</span>
       </button>
@@ -1923,7 +1966,7 @@
         <span class="nav-item-arrow">›</span>
       </button>
     </div>
-    <div class="drawer-version-bar-inline">Pi Admin · V 3.1.5 · Pi Cleaning Services</div>
+    <div class="drawer-version-bar-inline">Pi Admin · V 3.2.0 · Pi Cleaning Services</div>
   </div>
   <!-- ── PANEL: PAY CALCULATOR ── -->
   <div class="drawer-panel" id="panel-paycalc">
@@ -2360,6 +2403,107 @@
   </div>
 
   <!-- ── PANEL 4: JOBS DONE ── -->
+  <!-- ── PANEL: SHIFTS (Employee Portal link) ── -->
+  <div class="drawer-panel" id="panel-shifts">
+    <div class="section-tag">Employee Portal</div>
+    <div class="section-heading">Shifts</div>
+
+    <div id="shConnect" hidden>
+      <div class="jd-modal-sub" style="margin-bottom:14px;">Type the admin passcode from your Employee Portal Apps Script (the <strong>ADMIN_PASSCODE</strong> line) to link this app to your employees' clock-ins. You only need to do this once on this device.</div>
+      <label class="jd-field-label" for="shKeyInput">Admin passcode</label>
+      <input class="field-input" id="shKeyInput" type="password" autocomplete="off" placeholder="PI-XXXX-XXXX" onkeydown="if(event.key==='Enter') shSaveKey()" />
+      <button class="gs-load-btn" id="shKeyBtn" onclick="shSaveKey()">Connect</button>
+    </div>
+
+    <div id="shMain" hidden>
+      <div class="sh-daybar" role="group" aria-label="Choose day">
+        <button class="sh-day" id="shDayToday" onclick="shSetDay(0)">Today</button>
+        <button class="sh-day" id="shDayYest" onclick="shSetDay(-1)">Yesterday</button>
+        <input class="field-input sh-date" type="date" id="shDate" onchange="shLoad()" aria-label="Pick a date" />
+      </div>
+      <div class="jd-btn-row">
+        <button class="gs-load-btn" id="shRefreshBtn" onclick="shLoad()"><span>↻</span> <span>Refresh</span></button>
+        <button class="gs-load-btn jd-add-btn" onclick="shOpen('in')"><span>＋</span> <span>Clock someone in</span></button>
+      </div>
+      <div class="sh-summary" id="shSummary"></div>
+      <div id="shList"></div>
+      <button class="sh-link" onclick="shForgetKey()">Change admin passcode</button>
+    </div>
+    <div class="toast" id="shToast"></div>
+  </div>
+
+  <!-- ── SHIFTS: CLOCK IN / CLOCK OUT / EDIT MODAL ── -->
+  <div class="jd-modal-overlay" id="shModal" onclick="if(event.target===this) shClose()">
+    <div class="jd-modal-box" role="dialog" aria-modal="true" aria-labelledby="shModalTitle">
+      <div class="jd-modal-title" id="shModalTitle">Clock someone in</div>
+      <div class="jd-modal-sub" id="shModalSub"></div>
+
+      <div id="shEmpFields">
+        <div class="jd-field-row">
+          <div class="jd-field-group">
+            <label class="jd-field-label" for="shName">Employee</label>
+            <input class="field-input" id="shName" list="shEmpList" placeholder="Full name" autocomplete="off" oninput="shFillId()" />
+            <datalist id="shEmpList"></datalist>
+          </div>
+          <div class="jd-field-group">
+            <label class="jd-field-label" for="shId">Employee ID</label>
+            <input class="field-input" id="shId" placeholder="As they use in the app" autocomplete="off" />
+          </div>
+        </div>
+        <div class="jd-field-group">
+          <label class="jd-field-label" for="shShift">Shift type</label>
+          <select class="field-input" id="shShift"><option value="Regular">Regular</option><option value="Early Morning">Early Morning</option><option value="Evening">Evening</option><option value="Weekend">Weekend</option><option value="Casual">Casual</option><option value="Public Holiday">Public Holiday</option></select>
+        </div>
+      </div>
+
+      <div id="shStartBlock">
+        <div class="jd-field-group">
+          <label class="jd-field-label" for="shStart">Start</label>
+          <input class="field-input" type="datetime-local" id="shStart" />
+        </div>
+        <div class="jd-field-group">
+          <label class="jd-field-label" for="shStartAddr">Start location</label>
+          <div class="sh-loc">
+            <input class="field-input" id="shStartAddr" placeholder="Site name, address or lat, lng" autocomplete="off" oninput="shLocTyped('start')" />
+            <button class="sh-find" type="button" onclick="shFind('start')">Find</button>
+          </div>
+          <div class="sh-loc-res" id="shStartRes"></div>
+        </div>
+      </div>
+
+      <div id="shEndBlock">
+        <div class="jd-field-row">
+          <div class="jd-field-group">
+            <label class="jd-field-label" for="shEnd">Finish <span class="jd-field-optional" id="shEndOpt">(blank = still working)</span></label>
+            <input class="field-input" type="datetime-local" id="shEnd" />
+          </div>
+          <div class="jd-field-group sh-break-group">
+            <label class="jd-field-label" for="shBreak">Break (min)</label>
+            <input class="field-input" type="number" min="0" step="5" inputmode="numeric" id="shBreak" placeholder="0" />
+          </div>
+        </div>
+        <div class="jd-field-group">
+          <label class="jd-field-label" for="shEndAddr">Finish location</label>
+          <div class="sh-loc">
+            <input class="field-input" id="shEndAddr" placeholder="Site name, address or lat, lng" autocomplete="off" oninput="shLocTyped('end')" />
+            <button class="sh-find" type="button" onclick="shFind('end')">Find</button>
+          </div>
+          <div class="sh-loc-res" id="shEndRes"></div>
+        </div>
+      </div>
+
+      <div class="jd-field-group">
+        <label class="jd-field-label" for="shReason">Reason <span class="jd-field-optional">(optional · saved in the Sheet)</span></label>
+        <input class="field-input" id="shReason" placeholder="e.g. Forgot to clock out" autocomplete="off" />
+      </div>
+      <div class="jd-existing-notice" id="shModalErr" hidden></div>
+      <div class="jd-modal-actions">
+        <button class="jd-btn-cancel" onclick="shClose()">Cancel</button>
+        <button class="jd-btn-save" id="shSaveBtn" onclick="shSave()">Save</button>
+      </div>
+    </div>
+  </div>
+
   <div class="drawer-panel" id="panel-jobs">
     <div class="section-tag">Client Service Log</div>
     <div class="section-heading">Jobs Done</div>
@@ -2912,7 +3056,14 @@
   <!-- ── PANEL: NEW FEATURES ── -->
   <div class="drawer-panel" id="panel-newfeatures">
     <div class="section-tag">Latest Update</div>
-    <div class="section-heading">What's New in v3.1.5</div>
+    <div class="section-heading">What's New in v3.2.0</div>
+    <div class="new-feature-card" style="border-color:rgba(201,168,76,0.45);background:rgba(201,168,76,0.07);">
+      <div class="nf-icon"></div>
+      <div class="nf-content">
+        <div class="nf-title" style="color:var(--gold);">Shifts — linked to the Employee Portal · v3.2.0</div>
+        <div class="nf-desc">See every employee's shifts for any day. Clock someone in or out when they forget, and fix start and finish times, breaks and start/finish locations. Each change is noted on the shift in your Sheet and in an "Admin Changes" tab, and the employee's app follows it within about two minutes.</div>
+      </div>
+    </div>
     <div class="new-feature-card" style="border-color:rgba(201,168,76,0.45);background:rgba(201,168,76,0.07);">
       <div class="nf-icon"></div>
       <div class="nf-content">
@@ -3448,6 +3599,923 @@
   </div>
 </div>
 
+<script type="text/plain" id="piEmployeeScriptCode">
+// ═══════════════════════════════════════════════════════════════
+//  PI CLEANING SERVICES — Google Apps Script
+//
+//  HOW TO DEPLOY:
+//  1. In your Google Sheet → Extensions → Apps Script
+//  2. Replace everything with this file → Save (Ctrl+S)
+//  3. Deploy → Manage deployments → click pencil on existing
+//  4. Version → "New version" → Deploy
+//  (Same URL — no need to update the app)
+//
+//  "Assigned Jobs" tab headers (row 1):
+//    A: Employee Name  B: Date (DD/MM/YYYY)  C: Address
+//    D: Time           E: Notes              F: Status
+//
+//  "Config" tab (new — create this tab in your sheet):
+//    A1: stores LOCKED or UNLOCKED for the employee menu lock
+//
+//  SUPERVISOR APPROVAL CODES (added):
+//    • Codes are emailed free from your Google account (no sign-ups).
+//    • Run testSupervisorEmail once from the editor (▶) and approve the
+//      new permission ("send email as you") BEFORE deploying the new
+//      version — otherwise the web app will error.
+//    • "OTP Log" tab is created automatically in this sheet.
+//    • Clock In / Clock Out rows get an "Approved By" value in
+//      column I (add that header to row 1 of both tabs if you like).
+//
+//  LOCATION LOG (Employee Portal v2.1.2+):
+//    • "Location Log" tab is created automatically. Every app open,
+//      clock in and clock out is logged with employee, time, GPS,
+//      accuracy, address and a Google Maps link.
+//
+//  SHIFTS — ADMIN APP LINK (Employee Portal v2.2.0 / Admin "Shifts"):
+//    • The admin app can list shifts, clock employees in or out, and
+//      fix start/finish times, breaks and start/finish locations.
+//    • Every admin change is written to an "Admin Changes" tab
+//      (before → after), and noted on the shift's row.
+//    • The employee app follows admin changes: a shift you clock out
+//      ends on the employee's phone, and a shift you clock in starts.
+//    • ADMIN_PASSCODE below protects these actions — type the same
+//      passcode once in the admin app (Shifts screen).
+//
+//  COLUMNS (row 1 headers are optional):
+//    Clock In : A Logged at  B Name  C ID  D Shift  E Clock-in  F Site
+//               G Lat  H Lng  I Approved By  J Method  K Accuracy
+//               L Shift ID  M Admin notes
+//    Clock Out: A Logged at  B Name  C ID  D Clock-in  E Clock-out
+//               F Worked  G Break  H Jobs  I Approved By  J Lat  K Lng
+//               L Accuracy  M Method  N Shift ID  O Finish address
+//               P Admin notes
+// ═══════════════════════════════════════════════════════════════
+
+// ── TEST: press ▶ Run in the editor ──
+// Creates the "Location Log" tab with one test row. Delete the row afterwards.
+// (Pressing Run on doGet or doPost from the editor also runs this test.)
+function testLocationLog() {
+  handleSheetWrite({
+    type: 'APP_OPEN', name: 'Test Employee', id: 'TEST',
+    lat: '-37.900400', lng: '144.598000', accuracy: 12,
+    time: new Date().toISOString(),
+    date: Utilities.formatDate(new Date(), TZ, 'dd/MM/yyyy'),
+    onShift: false, reason: 'Editor test', address: 'Test address'
+  });
+  Logger.log('Done — check the "Location Log" tab');
+}
+
+const ASSIGNED_SHEET_NAME = 'Assigned Jobs';
+const CONFIG_SHEET_NAME   = 'Config';
+
+// ── MAIN GET HANDLER ─────────────────────────────────────────
+function doGet(e) {
+  // Pressed ▶ Run in the editor (no web request) — run the test instead of failing
+  if (!e || !e.parameter) { testLocationLog(); return ContentService.createTextOutput('Editor test ran — check the Location Log tab'); }
+  const params   = e.parameter;
+  const action   = params.action   || '';
+  const callback = params.callback || ''; // JSONP callback name
+
+  let result;
+
+  try {
+    if (action === 'getAssignedJobs7Days') {
+      result = getJobsForRange(params.name, params.dateFrom, params.dateTo);
+
+    } else if (action === 'getAssignedJobs') {
+      result = getJobsForRange(params.name, params.date, params.date);
+
+    } else if (action === 'getMenuLock') {
+      result = handleGetMenuLock();
+
+    } else if (action === 'setMenuLock') {
+      result = handleSetMenuLock(params.state);
+
+    } else if (action === 'requestOtp') {
+      result = requestOtp(params);
+
+    } else if (action === 'verifyOtp') {
+      result = verifyOtp(params);
+
+    // ── Shifts: employee app ──
+    } else if (action === 'getMyShift') {
+      result = getMyShift_(params);
+
+    // ── Shifts: admin app (passcode required) ──
+    } else if (action === 'adminPing') {
+      result = adminGuard_(params, function () { return { ok: true, version: SHIFTS_VERSION }; });
+    } else if (action === 'getShifts') {
+      result = adminGuard_(params, function () { return getShifts_(params); });
+    } else if (action === 'adminClockIn') {
+      result = adminGuard_(params, function () { return adminClockIn_(params); });
+    } else if (action === 'adminClockOut') {
+      result = adminGuard_(params, function () { return adminClockOut_(params); });
+    } else if (action === 'adminEditShift') {
+      result = adminGuard_(params, function () { return adminEditShift_(params); });
+
+    } else {
+      result = { status: 'ok' };
+    }
+  } catch (err) {
+    result = { error: err.message };
+  }
+
+  const json = JSON.stringify(result);
+
+  // If a JSONP callback name was provided, wrap in it — this bypasses CORS
+  if (callback) {
+    return ContentService
+      .createTextOutput(callback + '(' + json + ')')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+
+  // Plain JSON fallback
+  return ContentService
+    .createTextOutput(json)
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// ── POST HANDLER (clock-in/out/jobs/GPS) ─────────────────────
+function doPost(e) {
+  if (!e || !e.postData) { testLocationLog(); return ContentService.createTextOutput('Editor test ran — check the Location Log tab'); }
+  try {
+    const data = JSON.parse(e.postData.contents);
+    handleSheetWrite(data);
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'ok' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+// ── MENU LOCK ─────────────────────────────────────────────────
+function handleGetMenuLock() {
+  const ss    = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet   = ss.getSheetByName(CONFIG_SHEET_NAME);
+  if (!sheet) {
+    // Tab doesn't exist yet — safe default is UNLOCKED
+    return { state: 'UNLOCKED' };
+  }
+  const val   = sheet.getRange('A1').getValue();
+  const state = (val === 'LOCKED') ? 'LOCKED' : 'UNLOCKED';
+  return { state: state };
+}
+
+function handleSetMenuLock(lockState) {
+  const ss    = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet   = ss.getSheetByName(CONFIG_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(CONFIG_SHEET_NAME);
+  }
+  const value = (lockState === 'LOCKED') ? 'LOCKED' : 'UNLOCKED';
+  sheet.getRange('A1').setValue(value);
+  return { status: 'ok', state: value };
+}
+
+// ── FETCH JOBS FOR A DATE RANGE ───────────────────────────────
+function getJobsForRange(employeeName, dateFrom, dateTo) {
+  if (!employeeName) return { jobs: [] };
+
+  const ss    = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(ASSIGNED_SHEET_NAME);
+
+  if (!sheet) {
+    return {
+      jobs: [],
+      error: 'Tab "' + ASSIGNED_SHEET_NAME + '" not found. Create it in your Google Sheet.'
+    };
+  }
+
+  const data = sheet.getDataRange().getValues();
+  if (data.length < 2) return { jobs: [] };
+
+  // Auto-detect columns from header row
+  const headers = data[0].map(h => String(h).toLowerCase().trim());
+  const col = {
+    name:    findCol(headers, ['employee name','name','employee','staff','staff name']),
+    date:    findCol(headers, ['date','job date','scheduled date','work date']),
+    address: findCol(headers, ['address','job address','location','site','job site']),
+    time:    findCol(headers, ['time','job time','scheduled time','start time']),
+    notes:   findCol(headers, ['notes','note','instructions','details','comments']),
+    status:  findCol(headers, ['status','job status','state']),
+  };
+
+  const nameLower = employeeName.toLowerCase().trim();
+  const fromDate  = parseDate(dateFrom);
+  const toDate    = parseDate(dateTo);
+  // Set toDate to end of day so it's inclusive
+  if (toDate) toDate.setHours(23, 59, 59, 999);
+
+  const matched = [];
+
+  for (let r = 1; r < data.length; r++) {
+    const row = data[r];
+    if (!row.some(cell => String(cell).trim())) continue; // skip blank rows
+
+    // Name match — exact full name OR matching first name
+    const rowName = String(row[col.name] || '').toLowerCase().trim();
+    if (!rowName) continue;
+    const nameMatch =
+      rowName === nameLower ||
+      rowName.startsWith(nameLower.split(' ')[0] + ' ') ||
+      nameLower.startsWith(rowName.split(' ')[0] + ' ') ||
+      rowName.split(' ')[0] === nameLower.split(' ')[0];
+    if (!nameMatch) continue;
+
+    // Date match
+    let rowDateStr = '';
+    let rowDateObj = null;
+    if (col.date >= 0 && row[col.date]) {
+      rowDateObj = toDateObj(row[col.date]);
+      rowDateStr = rowDateObj ? formatDateStr(rowDateObj) : String(row[col.date]);
+    }
+
+    if (rowDateObj && fromDate && toDate) {
+      const t = rowDateObj.getTime();
+      if (t < fromDate.getTime() || t > toDate.getTime()) continue;
+    }
+
+    matched.push({
+      date:    rowDateStr,
+      address: String(row[col.address] || '').trim(),
+      time:    String(row[col.time]    || '').trim(),
+      notes:   String(row[col.notes]   || '').trim(),
+      status:  String(row[col.status]  || '').trim(),
+    });
+  }
+
+  // Sort by date then time
+  matched.sort((a, b) => {
+    const da = parseDate(a.date), db = parseDate(b.date);
+    if (da && db) return da.getTime() - db.getTime();
+    return 0;
+  });
+
+  return { jobs: matched, employee: employeeName };
+}
+
+// ── HELPERS ──────────────────────────────────────────────────
+function findCol(headers, candidates) {
+  for (const c of candidates) {
+    const i = headers.indexOf(c);
+    if (i >= 0) return i;
+  }
+  return -1;
+}
+
+function toDateObj(val) {
+  if (!val) return null;
+  if (val instanceof Date) {
+    // GAS gives Date objects for cells formatted as dates
+    return new Date(val.getFullYear(), val.getMonth(), val.getDate());
+  }
+  const s = String(val).trim();
+  const parts = s.split(/[\/\-]/);
+  if (parts.length === 3) {
+    if (parts[0].length === 4) {
+      return new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2]));
+    } else {
+      return new Date(parseInt(parts[2]), parseInt(parts[1])-1, parseInt(parts[0]));
+    }
+  }
+  return null;
+}
+
+function parseDate(str) {
+  if (!str) return null;
+  return toDateObj(str);
+}
+
+function formatDateStr(d) {
+  if (!d) return '';
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  return dd + '/' + mm + '/' + d.getFullYear();
+}
+
+// ── SHEET WRITE HANDLER ───────────────────────────────────────
+function handleSheetWrite(data) {
+  const ss   = SpreadsheetApp.getActiveSpreadsheet();
+  const type = data.type || '';
+
+  // Every location event also goes to the "Location Log" tab
+  logLocationEvent_(ss, data);
+
+  if (type === 'CLOCK_IN') {
+    appendToSheet(ss, 'Clock In', [
+      new Date(), data.name, data.id, data.shift,
+      data.clockIn, data.address, data.lat, data.lng,
+      approvalLabel_(data, 'in'),
+      data.clockInMethod || '', data.accuracy || '',
+      data.shiftId || '', ''
+    ]);
+  } else if (type === 'CLOCK_OUT') {
+    // If you already clocked this shift out from the admin app, keep the
+    // employee's row for the record but flag it so hours aren't counted twice.
+    let note = '';
+    try {
+      const prior = data.shiftId ? findOutRowByShiftId_(ss, data.shiftId) : null;
+      if (prior) note = 'DUPLICATE — shift was already clocked out from the admin app; ignore this row';
+    } catch (e) {}
+    appendToSheet(ss, 'Clock Out', [
+      new Date(), data.name, data.id,
+      data.clockIn, data.clockOut,
+      data.totalWorked, data.totalBreak,
+      Array.isArray(data.jobs) ? data.jobs.length : (Number(data.jobs) || 0),
+      data.autoClockOut ? 'Auto clock-out (15h)' : approvalLabel_(data, 'out'),
+      data.clockOutLat || '', data.clockOutLng || '', data.clockOutGpsAccuracy || '',
+      data.autoClockOut ? 'Auto (last known location)' : (data.clockOutMethod || ''),
+      data.shiftId || '', '', note
+    ]);
+  } else if (type === 'NEW_JOB') {
+    appendToSheet(ss, 'Jobs', [
+      new Date(), data.name, data.id,
+      data.address, data.lat, data.lng, data.time
+    ]);
+  } else if (type === 'GPS_UPDATE') {
+    appendToSheet(ss, 'GPS Log', [
+      new Date(), data.name, data.id,
+      data.address, data.lat, data.lng, data.accuracy, data.time
+    ]);
+  }
+}
+
+function appendToSheet(ss, sheetName, values) {
+  let sheet = ss.getSheetByName(sheetName);
+  if (!sheet) sheet = ss.insertSheet(sheetName);
+  sheet.appendRow(values);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  LOCATION LOG
+//  APP_OPEN · CLOCK_IN · CLOCK_OUT · WELFARE_CHECK · WELFARE_RESPONSE
+// ═══════════════════════════════════════════════════════════════
+const LOCATION_LOG_SHEET = 'Location Log';
+const LOCATION_LOG_HEADERS = [
+  'Logged at', 'Event', 'Employee', 'Employee ID', 'Date', 'Time',
+  'Latitude', 'Longitude', 'Accuracy (m)', 'Address', 'Map link',
+  'On shift', 'Clock-in method', 'Welfare check #', 'Response', 'Notes'
+];
+
+function logLocationEvent_(ss, data) {
+  try {
+    const types = ['APP_OPEN', 'WELFARE_CHECK', 'WELFARE_RESPONSE', 'CLOCK_IN', 'CLOCK_OUT'];
+    if (!data || types.indexOf(data.type) === -1) return;
+
+    let sh = ss.getSheetByName(LOCATION_LOG_SHEET);
+    if (!sh) {
+      sh = ss.insertSheet(LOCATION_LOG_SHEET);
+      sh.appendRow(LOCATION_LOG_HEADERS);
+      sh.setFrozenRows(1);
+      sh.getRange(1, 1, 1, LOCATION_LOG_HEADERS.length).setFontWeight('bold');
+    }
+
+    let lat = data.lat, lng = data.lng, acc = data.accuracy, when = data.time;
+    if (data.type === 'CLOCK_IN')  { when = data.clockIn || when; }
+    if (data.type === 'CLOCK_OUT') {
+      lat = data.clockOutLat; lng = data.clockOutLng; acc = data.clockOutGpsAccuracy; when = data.clockOut || when;
+    }
+
+    const labels = {
+      APP_OPEN: 'App opened',
+      WELFARE_CHECK: 'Welfare check sent',
+      WELFARE_RESPONSE: 'Welfare check — OK',
+      CLOCK_IN: data.byAdmin ? 'Clock in (admin)' : 'Clock in',
+      CLOCK_OUT: data.byAdmin ? 'Clock out (admin)' : (data.autoClockOut ? 'Auto clock-out' : 'Clock out')
+    };
+    const notes = [data.reason, data.locationNote, data.clockOutGpsNote]
+      .filter(function (x) { return x; }).join(' · ');
+
+    sh.appendRow([
+      new Date(),
+      labels[data.type] || data.type,
+      data.name || '',
+      data.id || '',
+      data.date || '',
+      when || '',
+      lat || '',
+      lng || '',
+      acc || '',
+      data.address || '',
+      (lat && lng) ? 'https://maps.google.com/?q=' + lat + ',' + lng : 'NO LOCATION',
+      (data.type === 'CLOCK_IN' || data.type === 'CLOCK_OUT') ? 'Yes' : (data.onShift ? 'Yes' : 'No'),
+      data.clockInMethod || '',
+      data.checkNumber || '',
+      data.response || '',
+      notes
+    ]);
+  } catch (e) { /* logging must never block a clock action */ }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  SUPERVISOR APPROVAL CODES (clock in / clock out)
+//  A 4-digit code is emailed straight to the chosen supervisor.
+//  The code and supervisor emails never go to the employee's phone.
+// ═══════════════════════════════════════════════════════════════
+// ══════════ CONFIG ══════════
+const SUPERVISORS = {
+  '1': { name: 'Anmol', email: 'asinghhanda999@gmail.com' },
+  '2': { name: 'Avtar', email: 'avtar2008singh08@gmail.com' }
+  // '3': { name: 'Sandy', email: 'SANDY_EMAIL_HERE' }
+};
+
+const CODE_TTL_SECONDS   = 300; // code expires after 5 minutes
+const MAX_VERIFY_TRIES   = 3;   // wrong guesses allowed per code
+const RESEND_COOLDOWN_S  = 30;  // min gap between code requests per employee
+const MAX_REQUESTS_HOUR  = 6;   // per employee, stops SMS spam / cost blow-outs
+const TZ = 'Australia/Melbourne';
+const TOKEN_TTL_SECONDS  = 1800; // approved clock action must reach the sheet within 30 min
+// ════════════════════════════
+
+function requestOtp(p) {
+  const sup = SUPERVISORS[String(p.sup || '')];
+  const type = p.type === 'out' ? 'out' : (p.type === 'in' ? 'in' : null);
+  const name = clean_(p.name, 60), empId = clean_(p.id, 30);
+  if (!sup || !type || !name) return { ok: false, error: 'bad_request' };
+
+  const cache = CacheService.getScriptCache();
+  const empKey = 'emp_' + hash_((empId || name).toLowerCase());
+
+  // Rate limits
+  if (cache.get(empKey + '_cool')) return { ok: false, error: 'cooldown', wait: RESEND_COOLDOWN_S };
+  const hourCount = parseInt(cache.get(empKey + '_hr') || '0', 10);
+  if (hourCount >= MAX_REQUESTS_HOUR) return { ok: false, error: 'too_many' };
+
+  const code = ('000' + Math.floor(Math.random() * 10000)).slice(-4);
+  const rid = Utilities.getUuid();
+  const record = {
+    h: hash_(rid + ':' + code), type: type, name: name, empId: empId,
+    sup: sup.name, tries: 0, t: Date.now()
+  };
+
+  const when = Utilities.formatDate(new Date(), TZ, 'h:mm a');
+  const action = type === 'in' ? 'CLOCK-IN' : 'CLOCK-OUT';
+  const body = 'Pi Cleaning: ' + code + ' is the ' + action + ' code for ' + name +
+    (empId ? ' (ID ' + empId + ')' : '') + ', requested ' + when +
+    '. Expires in ' + Math.round(CODE_TTL_SECONDS / 60) + ' min. Only share it if you approve.';
+
+  const subject = code + ' — ' + (type === 'in' ? 'Clock-in' : 'Clock-out') + ' code for ' + name;
+  const sent = sendCode_(sup.email, subject, body);
+  if (!sent.ok) { log_('EMAIL FAILED', record, sent.detail); return { ok: false, error: 'sms_failed' }; }
+
+  cache.put('otp_' + rid, JSON.stringify(record), CODE_TTL_SECONDS);
+  cache.put(empKey + '_cool', '1', RESEND_COOLDOWN_S);
+  cache.put(empKey + '_hr', String(hourCount + 1), 3600);
+  log_('CODE SENT', record, '');
+  return { ok: true, rid: rid, supervisor: sup.name, expires: CODE_TTL_SECONDS };
+}
+
+function verifyOtp(p) {
+  const rid = clean_(p.rid, 60), code = String(p.code || '').replace(/\D/g, '');
+  const type = p.type === 'out' ? 'out' : 'in';
+  if (!rid || code.length !== 4) return { ok: false, error: 'bad_request' };
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    const cache = CacheService.getScriptCache();
+    const raw = cache.get('otp_' + rid);
+    if (!raw) return { ok: false, error: 'expired' };
+    const rec = JSON.parse(raw);
+    if (rec.type !== type) return { ok: false, error: 'expired' };
+
+    if (hash_(rid + ':' + code) === rec.h) {
+      cache.remove('otp_' + rid); // one-time use
+      const token = Utilities.getUuid();
+      cache.put('tok_' + token, JSON.stringify({ type: rec.type, name: rec.name.toLowerCase(), sup: rec.sup }), TOKEN_TTL_SECONDS);
+      log_('APPROVED', rec, '');
+      return { ok: true, supervisor: rec.sup, token: token };
+    }
+    rec.tries += 1;
+    if (rec.tries >= MAX_VERIFY_TRIES) {
+      cache.remove('otp_' + rid);
+      log_('BLOCKED (3 wrong codes)', rec, '');
+      return { ok: false, error: 'locked' };
+    }
+    const left = Math.max(1, Math.round((rec.t + CODE_TTL_SECONDS * 1000 - Date.now()) / 1000));
+    cache.put('otp_' + rid, JSON.stringify(rec), left);
+    log_('WRONG CODE', rec, '');
+    return { ok: false, error: 'wrong', left: MAX_VERIFY_TRIES - rec.tries };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ── Email (free, sent from your Google account) ──
+function sendCode_(to, subject, body) {
+  try {
+    MailApp.sendEmail({ to: to, subject: subject, body: body, name: 'Pi Cleaning Approvals' });
+    return { ok: true, detail: '' };
+  } catch (e) {
+    return { ok: false, detail: String(e) };
+  }
+}
+
+// ── Audit log: "OTP Log" tab in this spreadsheet ──
+function log_(event, rec, detail) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName('OTP Log');
+    if (!sh) {
+      sh = ss.insertSheet('OTP Log');
+      sh.appendRow(['Date', 'Time', 'Event', 'Clock', 'Employee', 'Employee ID', 'Supervisor', 'Detail']);
+      sh.setFrozenRows(1);
+    }
+    const now = new Date();
+    sh.appendRow([
+      Utilities.formatDate(now, TZ, 'dd/MM/yyyy'), Utilities.formatDate(now, TZ, 'h:mm:ss a'),
+      event, rec.type === 'in' ? 'Clock In' : 'Clock Out', rec.name, rec.empId, rec.sup, detail || ''
+    ]);
+  } catch (e) { /* logging must never block a clock action */ }
+}
+
+// Checks the one-time approval token the app sends with CLOCK_IN / CLOCK_OUT.
+// Rows are still saved either way (so no hours are ever lost) — unapproved
+// ones are clearly flagged in the "Approved By" column.
+function approvalLabel_(data, type) {
+  try {
+    const t = String(data.otpToken || '');
+    if (!t) return '⚠ NOT APPROVED';
+    const cache = CacheService.getScriptCache();
+    const raw = cache.get('tok_' + t);
+    if (!raw) return '⚠ NOT APPROVED (invalid/expired)';
+    const tok = JSON.parse(raw);
+    if (tok.type !== type || tok.name !== String(data.name || '').trim().toLowerCase()) return '⚠ NOT APPROVED (mismatch)';
+    cache.remove('tok_' + t); // one-time use
+    return tok.sup;
+  } catch (e) { return '⚠ CHECK FAILED'; }
+}
+
+function hash_(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s)
+    .map(b => ('0' + ((b + 256) % 256).toString(16)).slice(-2)).join('');
+}
+function clean_(v, max) { return String(v || '').replace(/[\r\n]+/g, ' ').trim().slice(0, max); }
+
+// Run once from the editor to authorise and check email works
+function testSupervisorEmail() {
+  const r = sendCode_(SUPERVISORS['1'].email, 'Pi Cleaning — approval codes are set up',
+    'Test message: supervisor approval codes for clock-in / clock-out will arrive at this email address.');
+  Logger.log(r);
+  log_('TEST EMAIL', { type: 'in', name: 'Test', empId: '', sup: SUPERVISORS['1'].name }, r.detail);
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+//  SHIFTS — link between the admin app and the employee app
+// ═══════════════════════════════════════════════════════════════
+// ══════════ CONFIG ══════════
+const ADMIN_PASSCODE = 'SET-YOUR-OWN-PASSCODE';   // change it here, then type the new one in the admin app
+const SHIFTS_VERSION = '2.2.0';
+const MAX_OPEN_SHIFT_HOURS = 15;         // matches the app's silent auto clock-out
+// ════════════════════════════
+
+// Column numbers (1 = A). Kept in one place so the layout is easy to adjust.
+const CI = { logged: 1, name: 2, id: 3, shift: 4, clockIn: 5, address: 6, lat: 7, lng: 8, approval: 9, method: 10, accuracy: 11, shiftId: 12, notes: 13 };
+const CO = { logged: 1, name: 2, id: 3, clockIn: 4, clockOut: 5, worked: 6, brk: 7, jobs: 8, approval: 9, lat: 10, lng: 11, accuracy: 12, method: 13, shiftId: 14, address: 15, notes: 16 };
+
+function adminGuard_(p, fn) {
+  if (String(p.key || '') !== ADMIN_PASSCODE) return { ok: false, error: 'bad_passcode' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+
+function sheetOrNull_(name) { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name); }
+function sheetOrCreate_(name) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  return ss.getSheetByName(name) || ss.insertSheet(name);
+}
+
+// Any cell → milliseconds (ISO text, a Date cell, or blank)
+function toMs_(v) {
+  if (v === null || v === undefined || v === '') return null;
+  if (v instanceof Date) return isNaN(v.getTime()) ? null : v.getTime();
+  const t = new Date(String(v).trim()).getTime();
+  return isNaN(t) ? null : t;
+}
+function isoOf_(ms) { return ms ? new Date(ms).toISOString() : ''; }
+function sameEmployee_(aName, aId, bName, bId) {
+  const ai = String(aId || '').trim().toLowerCase(), bi = String(bId || '').trim().toLowerCase();
+  const an = String(aName || '').trim().toLowerCase(), bn = String(bName || '').trim().toLowerCase();
+  if (ai && bi) return ai === bi && (!an || !bn || an === bn || an.split(' ')[0] === bn.split(' ')[0]);
+  return !!an && an === bn;
+}
+function hms_(secs) {
+  secs = Math.max(0, Math.round(secs));
+  const h = Math.floor(secs / 3600), m = Math.floor((secs % 3600) / 60), s = secs % 60;
+  return ('0' + h).slice(-2) + ':' + ('0' + m).slice(-2) + ':' + ('0' + s).slice(-2);
+}
+function ms_(secs) {
+  secs = Math.max(0, Math.round(secs));
+  return ('0' + Math.floor(secs / 60)).slice(-2) + ':' + ('0' + (secs % 60)).slice(-2);
+}
+// "MM:SS" or "H:MM:SS" → seconds
+function durSecs_(v) {
+  if (v instanceof Date) return v.getHours() * 3600 + v.getMinutes() * 60 + v.getSeconds();
+  const parts = String(v || '').trim().split(':').map(Number);
+  if (parts.some(isNaN) || !parts.length || parts[0] === 0 && parts.length === 1) return 0;
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return 0;
+}
+// A duration cell as "HH:MM:SS" text (Sheets sometimes turns "07:42:18" into a time value)
+function durText_(v) {
+  if (v instanceof Date) return hms_(v.getHours() * 3600 + v.getMinutes() * 60 + v.getSeconds());
+  return String(v || '');
+}
+function whenLabel_(ms) { return ms ? Utilities.formatDate(new Date(ms), TZ, 'd MMM h:mm a') : '—'; }
+function newShiftId_() { return 'A' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
+
+// Read every shift from the Clock In / Clock Out tabs and pair them up.
+function readShifts_() {
+  const inSh = sheetOrNull_('Clock In'), outSh = sheetOrNull_('Clock Out');
+  const inRows = inSh && inSh.getLastRow() ? inSh.getRange(1, 1, inSh.getLastRow(), Math.max(CI.notes, inSh.getLastColumn())).getValues() : [];
+  const outRows = outSh && outSh.getLastRow() ? outSh.getRange(1, 1, outSh.getLastRow(), Math.max(CO.notes, outSh.getLastColumn())).getValues() : [];
+
+  const outs = [];
+  outRows.forEach(function (r, i) {
+    const inMs = toMs_(r[CO.clockIn - 1]), outMs = toMs_(r[CO.clockOut - 1]);
+    if (!r[CO.name - 1] || !outMs) return;
+    const notes = String(r[CO.notes - 1] || '');
+    if (notes.indexOf('DUPLICATE') === 0) return;
+    outs.push({ row: i + 1, r: r, inMs: inMs, outMs: outMs, shiftId: String(r[CO.shiftId - 1] || '').trim(), used: false });
+  });
+
+  const shifts = [];
+  inRows.forEach(function (r, i) {
+    const inMs = toMs_(r[CI.clockIn - 1]);
+    if (!r[CI.name - 1] || !inMs) return;               // header or blank row
+    const name = String(r[CI.name - 1]).trim(), id = String(r[CI.id - 1] || '').trim();
+    const shiftId = String(r[CI.shiftId - 1] || '').trim();
+    // Match the clock-out: same Shift ID, else same employee + same clock-in time
+    let o = null;
+    for (let k = outs.length - 1; k >= 0; k--) {
+      const c = outs[k];
+      if (c.used) continue;
+      if (shiftId && c.shiftId && c.shiftId === shiftId) { o = c; break; }
+      if ((!shiftId || !c.shiftId) && c.inMs && Math.abs(c.inMs - inMs) < 2000 &&
+          sameEmployee_(name, id, c.r[CO.name - 1], c.r[CO.id - 1])) { o = c; break; }
+    }
+    if (o) o.used = true;
+    const outApproval = o ? String(o.r[CO.approval - 1] || '') : '';
+    const outMethod = o ? String(o.r[CO.method - 1] || '') : '';
+    shifts.push({
+      shiftId: shiftId || ('ROW' + (i + 1)),
+      hasShiftId: !!shiftId,
+      name: name, id: id,
+      shift: String(r[CI.shift - 1] || ''),
+      clockIn: isoOf_(inMs), clockInMs: inMs,
+      clockOut: o ? isoOf_(o.outMs) : '', clockOutMs: o ? o.outMs : null,
+      worked: o ? durText_(o.r[CO.worked - 1]) : '',
+      breakSecs: o ? durSecs_(o.r[CO.brk - 1]) : 0,
+      jobs: o ? (Number(o.r[CO.jobs - 1]) || 0) : null,
+      startAddress: String(r[CI.address - 1] || ''),
+      startLat: r[CI.lat - 1] === '' ? '' : String(r[CI.lat - 1]),
+      startLng: r[CI.lng - 1] === '' ? '' : String(r[CI.lng - 1]),
+      endAddress: o ? String(o.r[CO.address - 1] || '') : '',
+      endLat: o && o.r[CO.lat - 1] !== '' ? String(o.r[CO.lat - 1]) : '',
+      endLng: o && o.r[CO.lng - 1] !== '' ? String(o.r[CO.lng - 1]) : '',
+      inApproval: String(r[CI.approval - 1] || ''),
+      inMethod: String(r[CI.method - 1] || ''),
+      outApproval: outApproval,
+      outMethod: outMethod,
+      closedBy: !o ? '' : (outMethod === 'Admin' ? 'admin' : (outApproval.indexOf('Auto') === 0 || outMethod.indexOf('Auto') === 0 ? 'auto' : 'employee')),
+      openedBy: String(r[CI.method - 1] || '') === 'Admin' ? 'admin' : 'employee',
+      notes: [String(r[CI.notes - 1] || ''), o ? String(o.r[CO.notes - 1] || '') : ''].filter(String).join(' · '),
+      edited: !!(String(r[CI.notes - 1] || '') || (o && String(o.r[CO.notes - 1] || ''))),
+      inRow: i + 1, outRow: o ? o.row : null,
+      status: o ? 'closed' : 'open'
+    });
+  });
+  return shifts;
+}
+
+function findShift_(shiftId) {
+  return readShifts_().filter(function (s) { return s.shiftId === String(shiftId || ''); })[0] || null;
+}
+function findOutRowByShiftId_(ss, shiftId) {
+  const sh = ss.getSheetByName('Clock Out');
+  if (!sh || !sh.getLastRow()) return null;
+  const ids = sh.getRange(1, CO.shiftId, sh.getLastRow(), 1).getValues();
+  const methods = sh.getRange(1, CO.method, sh.getLastRow(), 1).getValues();
+  for (let i = ids.length - 1; i >= 0; i--) {
+    if (String(ids[i][0]) === String(shiftId) && String(methods[i][0]) === 'Admin') return i + 1;
+  }
+  return null;
+}
+
+// ── Admin: list shifts between two dates (yyyy-mm-dd, Melbourne time) ──
+function getShifts_(p) {
+  const all = readShifts_();
+  const from = String(p.from || ''), to = String(p.to || p.from || '');
+  const now = Date.now();
+  const list = all.filter(function (s) {
+    const d = Utilities.formatDate(new Date(s.clockInMs), TZ, 'yyyy-MM-dd');
+    const inRange = (!from || d >= from) && (!to || d <= to);
+    // Always include shifts still open (so you can clock them out), up to 2 days old
+    const openRecent = s.status === 'open' && now - s.clockInMs < 48 * 3600 * 1000;
+    return inRange || openRecent;
+  }).sort(function (a, b) { return b.clockInMs - a.clockInMs; });
+
+  // Known employees (last 90 days) for the admin's "clock someone in" list
+  const seen = {}, employees = [];
+  all.forEach(function (s) {
+    if (now - s.clockInMs > 90 * 86400000) return;
+    const k = (s.id || '').toLowerCase() + '|' + s.name.toLowerCase();
+    if (seen[k]) return; seen[k] = 1;
+    employees.push({ name: s.name, id: s.id });
+  });
+  employees.sort(function (a, b) { return a.name.localeCompare(b.name); });
+  return { ok: true, shifts: list, employees: employees, now: isoOf_(now) };
+}
+
+// ── Admin: clock someone in (start a live shift, or record a forgotten one) ──
+function adminClockIn_(p) {
+  const name = clean_(p.name, 60), id = clean_(p.id, 30);
+  const inMs = toMs_(p.clockIn);
+  if (!name || !inMs) return { ok: false, error: 'Name and start time are needed' };
+  const outMs = toMs_(p.clockOut);
+  if (outMs && outMs <= inMs) return { ok: false, error: 'Finish time must be after the start time' };
+
+  // Don't create a second open shift for someone already on the clock
+  const open = readShifts_().filter(function (s) { return s.status === 'open' && sameEmployee_(s.name, s.id, name, id) && Date.now() - s.clockInMs < MAX_OPEN_SHIFT_HOURS * 3600000; })[0];
+  if (open && !outMs) return { ok: false, error: name + ' is already clocked in since ' + whenLabel_(open.clockInMs) + '. Clock that shift out or edit it instead.' };
+
+  const shiftId = newShiftId_();
+  const note = 'Clocked in by admin ' + whenLabel_(Date.now()) + (p.reason ? ' — ' + clean_(p.reason, 200) : '');
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  appendToSheet(ss, 'Clock In', [
+    new Date(), name, id, clean_(p.shift, 30) || 'Regular',
+    isoOf_(inMs), clean_(p.address, 200), clean_(p.lat, 20), clean_(p.lng, 20),
+    'Admin (manual)', 'Admin', '', shiftId, note
+  ]);
+  logLocationEvent_(ss, { type: 'CLOCK_IN', byAdmin: true, name: name, id: id, clockIn: isoOf_(inMs),
+    lat: clean_(p.lat, 20), lng: clean_(p.lng, 20), address: clean_(p.address, 200),
+    date: Utilities.formatDate(new Date(inMs), TZ, 'dd/MM/yyyy'), reason: 'Added from admin app' });
+  audit_('Clock in', name, id, shiftId, '', 'Start ' + whenLabel_(inMs) + (p.address ? ' at ' + clean_(p.address, 200) : ''), p.reason);
+
+  if (outMs) {
+    const r = adminClockOut_({ shiftId: shiftId, clockOut: p.clockOut, breakMins: p.breakMins,
+      address: p.endAddress || p.address, lat: p.endLat || p.lat, lng: p.endLng || p.lng, reason: p.reason });
+    if (!r.ok) return r;
+  }
+  return { ok: true, shiftId: shiftId };
+}
+
+// ── Admin: clock a shift out ──
+function adminClockOut_(p) {
+  const s = findShift_(p.shiftId);
+  if (!s) return { ok: false, error: 'Shift not found — tap Refresh and try again' };
+  if (s.status === 'closed') return { ok: false, error: 'That shift is already clocked out — use Edit to change the finish time' };
+  const outMs = toMs_(p.clockOut) || Date.now();
+  if (outMs <= s.clockInMs) return { ok: false, error: 'Finish time must be after the start time (' + whenLabel_(s.clockInMs) + ')' };
+  const breakSecs = p.breakMins !== undefined && p.breakMins !== '' ? Math.max(0, Number(p.breakMins) || 0) * 60 : 0;
+  const workedSecs = (outMs - s.clockInMs) / 1000 - breakSecs;
+
+  const shiftId = ensureShiftId_(s);
+  const note = 'Clocked out by admin ' + whenLabel_(Date.now()) + (p.reason ? ' — ' + clean_(p.reason, 200) : '');
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  appendToSheet(ss, 'Clock Out', [
+    new Date(), s.name, s.id, isoOf_(s.clockInMs), isoOf_(outMs),
+    hms_(workedSecs), ms_(breakSecs), '',
+    'Admin (manual)', clean_(p.lat, 20), clean_(p.lng, 20), '', 'Admin',
+    shiftId, clean_(p.address, 200), note
+  ]);
+  logLocationEvent_(ss, { type: 'CLOCK_OUT', byAdmin: true, name: s.name, id: s.id, clockOut: isoOf_(outMs),
+    clockOutLat: clean_(p.lat, 20), clockOutLng: clean_(p.lng, 20), address: clean_(p.address, 200),
+    date: Utilities.formatDate(new Date(outMs), TZ, 'dd/MM/yyyy'), reason: 'Added from admin app' });
+  audit_('Clock out', s.name, s.id, shiftId, 'On shift since ' + whenLabel_(s.clockInMs),
+    'Finish ' + whenLabel_(outMs) + ' · worked ' + hms_(workedSecs) + (breakSecs ? ' · break ' + ms_(breakSecs) : ''), p.reason);
+  return { ok: true, shiftId: shiftId, worked: hms_(workedSecs) };
+}
+
+// Old rows have no Shift ID — give them one the first time you edit them
+function ensureShiftId_(s) {
+  if (s.hasShiftId) return s.shiftId;
+  const id = newShiftId_();
+  sheetOrCreate_('Clock In').getRange(s.inRow, CI.shiftId).setValue(id);
+  if (s.outRow) sheetOrCreate_('Clock Out').getRange(s.outRow, CO.shiftId).setValue(id);
+  s.shiftId = id; s.hasShiftId = true;
+  return id;
+}
+
+// ── Admin: edit start / finish time, break and locations ──
+function adminEditShift_(p) {
+  const s = findShift_(p.shiftId);
+  if (!s) return { ok: false, error: 'Shift not found — tap Refresh and try again' };
+  const inSh = sheetOrCreate_('Clock In'), outSh = sheetOrCreate_('Clock Out');
+  const before = [], after = [];
+  const has = function (k) { return p[k] !== undefined && p[k] !== null; };
+
+  const newIn = has('clockIn') && p.clockIn !== '' ? toMs_(p.clockIn) : s.clockInMs;
+  const newOut = has('clockOut') && p.clockOut !== '' ? toMs_(p.clockOut) : s.clockOutMs;
+  if (!newIn) return { ok: false, error: 'Start time is not valid' };
+  if (newOut && newOut <= newIn) return { ok: false, error: 'Finish time must be after the start time' };
+
+  const shiftId = ensureShiftId_(s);
+  const stamp = 'Edited by admin ' + whenLabel_(Date.now()) + (p.reason ? ' — ' + clean_(p.reason, 200) : '');
+
+  // Start
+  if (newIn !== s.clockInMs) {
+    inSh.getRange(s.inRow, CI.clockIn).setValue(isoOf_(newIn));
+    if (s.outRow) outSh.getRange(s.outRow, CO.clockIn).setValue(isoOf_(newIn));
+    before.push('start ' + whenLabel_(s.clockInMs)); after.push('start ' + whenLabel_(newIn));
+  }
+  if (has('startAddress') && clean_(p.startAddress, 200) !== s.startAddress) {
+    inSh.getRange(s.inRow, CI.address).setValue(clean_(p.startAddress, 200));
+    before.push('start site ' + (s.startAddress || '—')); after.push('start site ' + clean_(p.startAddress, 200));
+  }
+  if (has('startLat') && has('startLng') && (String(p.startLat) !== s.startLat || String(p.startLng) !== s.startLng)) {
+    inSh.getRange(s.inRow, CI.lat, 1, 2).setValues([[clean_(p.startLat, 20), clean_(p.startLng, 20)]]);
+    before.push('start GPS ' + (s.startLat ? s.startLat + ',' + s.startLng : '—')); after.push('start GPS ' + (p.startLat ? p.startLat + ',' + p.startLng : '—'));
+  }
+
+  // Finish — an open shift with a finish time becomes a clock-out
+  if (!s.outRow && newOut) {
+    const r = adminClockOut_({ shiftId: shiftId, clockOut: isoOf_(newOut), breakMins: p.breakMins,
+      address: has('endAddress') ? p.endAddress : s.startAddress, lat: has('endLat') ? p.endLat : '', lng: has('endLng') ? p.endLng : '', reason: p.reason });
+    if (!r.ok) return r;
+    // the clock-out row records its own note; still note start edits below
+  } else if (s.outRow) {
+    const breakSecs = has('breakMins') && p.breakMins !== '' ? Math.max(0, Number(p.breakMins) || 0) * 60 : s.breakSecs;
+    if (newOut !== s.clockOutMs) {
+      outSh.getRange(s.outRow, CO.clockOut).setValue(isoOf_(newOut));
+      before.push('finish ' + whenLabel_(s.clockOutMs)); after.push('finish ' + whenLabel_(newOut));
+    }
+    if (breakSecs !== s.breakSecs) {
+      outSh.getRange(s.outRow, CO.brk).setValue(ms_(breakSecs));
+      before.push('break ' + ms_(s.breakSecs)); after.push('break ' + ms_(breakSecs));
+    }
+    const worked = hms_((newOut - newIn) / 1000 - breakSecs);
+    if (worked !== s.worked) {
+      outSh.getRange(s.outRow, CO.worked).setValue(worked);
+      before.push('worked ' + (s.worked || '—')); after.push('worked ' + worked);
+    }
+    if (has('endAddress') && clean_(p.endAddress, 200) !== s.endAddress) {
+      outSh.getRange(s.outRow, CO.address).setValue(clean_(p.endAddress, 200));
+      before.push('finish site ' + (s.endAddress || '—')); after.push('finish site ' + clean_(p.endAddress, 200));
+    }
+    if (has('endLat') && has('endLng') && (String(p.endLat) !== s.endLat || String(p.endLng) !== s.endLng)) {
+      outSh.getRange(s.outRow, CO.lat, 1, 2).setValues([[clean_(p.endLat, 20), clean_(p.endLng, 20)]]);
+      before.push('finish GPS ' + (s.endLat ? s.endLat + ',' + s.endLng : '—')); after.push('finish GPS ' + (p.endLat ? p.endLat + ',' + p.endLng : '—'));
+    }
+  }
+
+  if (before.length) {
+    const appendNote = function (sh, row, col) {
+      const cell = sh.getRange(row, col);
+      const prev = String(cell.getValue() || '');
+      cell.setValue((prev ? prev + ' | ' : '') + stamp + ': ' + before.join(', ') + ' → ' + after.join(', '));
+    };
+    appendNote(inSh, s.inRow, CI.notes);
+    if (s.outRow) appendNote(outSh, s.outRow, CO.notes);
+    audit_('Edit shift', s.name, s.id, shiftId, before.join(', '), after.join(', '), p.reason);
+  }
+  return { ok: true, shiftId: shiftId, changed: before.length };
+}
+
+function audit_(action, name, id, shiftId, before, after, reason) {
+  try {
+    let sh = sheetOrNull_('Admin Changes');
+    if (!sh) {
+      sh = sheetOrCreate_('Admin Changes');
+      sh.appendRow(['Date', 'Time', 'Action', 'Employee', 'Employee ID', 'Shift ID', 'Before', 'After', 'Reason']);
+      sh.setFrozenRows(1);
+      sh.getRange(1, 1, 1, 9).setFontWeight('bold');
+    }
+    const now = new Date();
+    sh.appendRow([Utilities.formatDate(now, TZ, 'dd/MM/yyyy'), Utilities.formatDate(now, TZ, 'h:mm:ss a'),
+      action, name, id, shiftId, before || '', after || '', clean_(reason, 200)]);
+  } catch (e) { /* the change itself still counts */ }
+}
+
+// ── Employee app: what has the admin done to my shift? ──
+//   With shiftId: that shift's current start/finish (so the phone can follow edits).
+//   Without:      an open shift the admin started for this employee, if any.
+function getMyShift_(p) {
+  const name = clean_(p.name, 60), id = clean_(p.id, 30);
+  if (!name) return { ok: false, error: 'bad_request' };
+  const all = readShifts_();
+  if (p.shiftId) {
+    const s = all.filter(function (x) { return x.hasShiftId && x.shiftId === String(p.shiftId) && sameEmployee_(x.name, x.id, name, id); })[0];
+    if (!s) return { ok: true, shift: null };
+    return { ok: true, shift: { shiftId: s.shiftId, status: s.status, clockIn: s.clockIn, clockOut: s.clockOut, closedBy: s.closedBy, worked: s.worked } };
+  }
+  const now = Date.now();
+  const open = all.filter(function (s) {
+    return s.status === 'open' && s.openedBy === 'admin' && s.hasShiftId &&
+      sameEmployee_(s.name, s.id, name, id) && now - s.clockInMs < MAX_OPEN_SHIFT_HOURS * 3600000 && s.clockInMs <= now + 60000;
+  }).sort(function (a, b) { return b.clockInMs - a.clockInMs; })[0];
+  if (!open) return { ok: true, adminOpen: null };
+  return { ok: true, adminOpen: { shiftId: open.shiftId, clockIn: open.clockIn, shift: open.shift,
+    address: open.startAddress, lat: open.startLat, lng: open.startLng } };
+}
+
+</script>
 <script type="text/plain" id="piAppsScriptCode">
 // ════════════════════════════════════════════════════════════════════
 //  Pi Cleaning Services — JOBS DONE Apps Script  ·  v3.1.2
@@ -4196,6 +5264,7 @@ function setupSheet() { getInvSheet(); }
         <!-- Shortcuts -->
         <section class="lp-shortcuts">
           <button class="lp-short is-soon" onclick="liveMapSoon()" aria-disabled="true"><span class="soon-badge corner">Coming soon</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>Live map</button>
+          <button class="lp-short" onclick="openDrawerTab('shifts')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Shifts</button>
           <button class="lp-short" onclick="openDrawerTab('payreminder')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Payment reminder</button>
           <button class="lp-short" onclick="openDrawerTab('review')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Request review</button>
           <button class="lp-short" onclick="openDrawerTab('paycalc')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h1M14 11h1M9 15h1M14 15h1"/></svg>Pay calculator</button>
@@ -4268,7 +5337,7 @@ function setupSheet() { getInvSheet(); }
       </aside>
     </div>
   </div>
-  <footer class="footer">© 2026 <span>Pi Cleaning Services</span> · Pi Admin v3.1.5</footer>
+  <footer class="footer">© 2026 <span>Pi Cleaning Services</span> · Pi Admin v3.2.0</footer>
 
   <!-- Add invoice modal -->
   <div class="lp-modal" id="lpInvModal" onclick="if(event.target===this) closeInvoiceModal()">
@@ -4949,7 +6018,7 @@ function resetReminderText() {
 }
 function switchDrawerTab(tab) {
   currentDrawerTab = tab;
-  const allPanelIds = ['menu','review','payreminder','clients-reminders','jobs','settings','newfeatures','prospects','documents','paycalc','quotecalc','accesscodes'];
+  const allPanelIds = ['menu','review','payreminder','clients-reminders','jobs','shifts','settings','newfeatures','prospects','documents','paycalc','quotecalc','accesscodes'];
   allPanelIds.forEach(t => {
     const el = document.getElementById('panel-' + t);
     if (el) el.classList.toggle('active', t === tab);
@@ -4965,7 +6034,8 @@ function switchDrawerTab(tab) {
     documents: 'Documents',
     paycalc: 'Pay Calculator',
     quotecalc: 'Quote Calculator',
-    accesscodes: 'Employee Access Codes'
+    accesscodes: 'Employee Access Codes',
+    shifts: 'Shifts'
   };
   document.getElementById('drawer-title').textContent = titles[tab] || 'Main Menu';
   // Show back button when in a section
@@ -4978,11 +6048,12 @@ function switchDrawerTab(tab) {
   if (tab === 'prospects') loadProspectsUrlUI();
   if (tab === 'paycalc') initPayCalc();
   if (tab === 'accesscodes') initAccessCodes();
+  if (tab === 'shifts') shInit();
 }
 
 function showDrawerMenu() {
   currentDrawerTab = 'menu';
-  const allPanelIds = ['menu','review','payreminder','clients-reminders','jobs','settings','newfeatures','prospects','documents','paycalc','quotecalc','accesscodes'];
+  const allPanelIds = ['menu','review','payreminder','clients-reminders','jobs','shifts','settings','newfeatures','prospects','documents','paycalc','quotecalc','accesscodes'];
   allPanelIds.forEach(t => {
     const el = document.getElementById('panel-' + t);
     if (el) el.classList.toggle('active', t === 'menu');
@@ -5027,6 +6098,339 @@ function getGsUrl() {
 }
 function getInvoicesUrl() {
   return devGet('url', 'invoices') || INVOICES_URL;
+}
+
+// ══════════════════════════════════════════
+//  SHIFTS — linked to the Employee Portal sheet (v3.2.0)
+//  Lists employees' shifts and lets you clock them in or out and fix
+//  start/finish times, breaks and locations. Every change goes to the
+//  Employee Portal Apps Script, which notes it on the row and in the
+//  "Admin Changes" tab; the employee's phone follows within ~2 minutes.
+// ══════════════════════════════════════════
+const EMP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwOKy-LdKcREXyjFKmj15EDD3NKBacvpvpkX3n_jO5wGf6rw2kfp_FdzYKloOAlPAw8oA/exec';
+const SH_KEY_STORE = 'pi_emp_admin_key';
+let shDefaults = { start: null, end: null };
+let shDay = null, shData = { shifts: [], employees: [] }, shMode = null, shEditing = null, shTicker = null;
+const shLocs = { start: { address: '', lat: '', lng: '' }, end: { address: '', lat: '', lng: '' } };
+
+function getEmpUrl() { return devGet('url', 'employees') || EMP_SCRIPT_URL; }
+function shKey() { try { return localStorage.getItem(SH_KEY_STORE) || ''; } catch (e) { return ''; } }
+function shYmd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function shToInput(ms) { if (!ms) return ''; const d = new Date(ms); return shYmd(d) + 'T' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function shFromInput(v) { if (!v) return ''; const d = new Date(v); return isNaN(d) ? '' : d.toISOString(); }
+function shTime(ms) { return new Date(ms).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit', hour12: true }); }
+function shWhen(ms) {
+  const d = new Date(ms), sameDay = shYmd(d) === shDay;
+  return sameDay ? shTime(ms) : d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }) + ' ' + shTime(ms);
+}
+function shDur(secs) { secs = Math.max(0, Math.round(secs)); const h = Math.floor(secs / 3600), m = Math.floor((secs % 3600) / 60); return h + 'h ' + String(m).padStart(2, '0') + 'm'; }
+function shHmsToSecs(t) { const m = String(t || '').match(/^(\d+):(\d{2}):(\d{2})$/); return m ? (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) : null; }
+function shToast(msg, type) {
+  const t = document.getElementById('shToast'); if (!t) return;
+  t.innerHTML = msg; t.className = 'toast show ' + (type || 'success');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), type === 'error' ? 9000 : 5000);
+}
+
+async function shApi(params) {
+  const qs = Object.keys(params).map(k => encodeURIComponent(k) + '=' + encodeURIComponent(params[k] == null ? '' : params[k])).join('&');
+  let data;
+  try {
+    const r = await fetch(getEmpUrl() + '?' + qs + '&key=' + encodeURIComponent(shKey()) + '&_ts=' + Date.now(), { redirect: 'follow' });
+    data = await r.json();
+  } catch (e) {
+    throw new Error('Couldn\'t reach the Employee Portal sheet. Check your connection, and that the new Apps Script is deployed.');
+  }
+  if (data && data.error === 'bad_passcode') {
+    try { localStorage.removeItem(SH_KEY_STORE); } catch (e) {}
+    shInit();
+    throw new Error('That admin passcode doesn\'t match the one in your Apps Script.');
+  }
+  if (data && data.ok === undefined && data.status === 'ok') throw new Error('Your Employee Portal Apps Script is the old version. Paste in the new script and deploy a new version.');
+  if (!data || data.ok === false) throw new Error((data && data.error) || 'Something went wrong — try again.');
+  return data;
+}
+
+function shInit() {
+  const has = !!shKey();
+  document.getElementById('shConnect').hidden = has;
+  document.getElementById('shMain').hidden = !has;
+  if (!has) { setTimeout(() => { const i = document.getElementById('shKeyInput'); if (i) i.focus(); }, 50); return; }
+  if (!shDay) shDay = shYmd(new Date());
+  document.getElementById('shDate').value = shDay;
+  shMarkDay();
+  shLoad();
+  if (shTicker) clearInterval(shTicker);
+  shTicker = setInterval(() => {
+    const panel = document.getElementById('panel-shifts');
+    if (!panel || !panel.classList.contains('active')) { clearInterval(shTicker); shTicker = null; return; }
+    shRender();
+  }, 60000);
+}
+
+async function shSaveKey() {
+  const v = document.getElementById('shKeyInput').value.trim();
+  if (!v) return;
+  const btn = document.getElementById('shKeyBtn');
+  btn.classList.add('loading');
+  try { localStorage.setItem(SH_KEY_STORE, v); } catch (e) {}
+  try {
+    await shApi({ action: 'adminPing' });
+    document.getElementById('shKeyInput').value = '';
+    shToast('Linked to the Employee Portal sheet.');
+    shInit();
+  } catch (e) {
+    try { localStorage.removeItem(SH_KEY_STORE); } catch (x) {}
+    shToast(piEsc(e.message), 'error');
+  } finally { btn.classList.remove('loading'); }
+}
+function shForgetKey() { try { localStorage.removeItem(SH_KEY_STORE); } catch (e) {} shInit(); }
+
+function shSetDay(offset) {
+  const d = new Date(); d.setDate(d.getDate() + offset);
+  shDay = shYmd(d);
+  document.getElementById('shDate').value = shDay;
+  shLoad();
+}
+function shMarkDay() {
+  const today = shYmd(new Date()), y = new Date(); y.setDate(y.getDate() - 1);
+  document.getElementById('shDayToday').classList.toggle('active', shDay === today);
+  document.getElementById('shDayYest').classList.toggle('active', shDay === shYmd(y));
+}
+
+async function shLoad() {
+  const picked = document.getElementById('shDate').value;
+  if (picked) shDay = picked;
+  shMarkDay();
+  const btn = document.getElementById('shRefreshBtn');
+  btn.classList.add('loading');
+  if (!shData.shifts.length) document.getElementById('shList').innerHTML = '<div class="no-clients">Loading shifts…</div>';
+  try {
+    shData = await shApi({ action: 'getShifts', from: shDay, to: shDay });
+    const dl = document.getElementById('shEmpList');
+    dl.innerHTML = (shData.employees || []).map(e => `<option value="${piEsc(e.name)}">${piEsc(e.id ? 'ID ' + e.id : '')}</option>`).join('');
+    shRender();
+  } catch (e) {
+    document.getElementById('shList').innerHTML = `<div class="no-clients">${piEsc(e.message)}</div>`;
+    document.getElementById('shSummary').textContent = '';
+  } finally { btn.classList.remove('loading'); }
+}
+
+function shLocLine(label, addr, lat, lng) {
+  const hasGps = lat !== '' && lat != null && lng !== '' && lng != null;
+  const map = hasGps ? ` <a class="sh-map" href="https://maps.google.com/?q=${encodeURIComponent(lat + ',' + lng)}" target="_blank" rel="noopener">Map</a>` : '';
+  const text = addr ? piEsc(addr) : (hasGps ? piEsc(lat + ', ' + lng) : '<span class="sh-warn">No location</span>');
+  return `<div class="sh-loc-line"><span class="sh-k">${label}</span><span class="sh-loc-text">${text}${map}</span></div>`;
+}
+
+function shRender() {
+  const list = document.getElementById('shList');
+  const shifts = (shData.shifts || []).slice();
+  const now = Date.now();
+  if (!shifts.length) {
+    list.innerHTML = '<div class="no-clients"><div>No shifts on this day.</div><div style="font-size:11px;opacity:0.7;">Use “Clock someone in” to add one.</div></div>';
+    document.getElementById('shSummary').textContent = '';
+    return;
+  }
+  shifts.sort((a, b) => (a.status === 'open' ? 0 : 1) - (b.status === 'open' ? 0 : 1) || b.clockInMs - a.clockInMs);
+  let totalSecs = 0, openCount = 0;
+  list.innerHTML = shifts.map(sh => {
+    const open = sh.status === 'open';
+    const secs = open ? (now - sh.clockInMs) / 1000 : (shHmsToSecs(sh.worked) != null ? shHmsToSecs(sh.worked) : (sh.clockOutMs - sh.clockInMs) / 1000 - (sh.breakSecs || 0));
+    totalSecs += Math.max(0, secs); if (open) openCount++;
+    const stale = open && now - sh.clockInMs > 15 * 3600 * 1000;
+    const badge = open ? (stale ? '<span class="sh-badge warn">Still open</span>' : '<span class="sh-badge live">On shift</span>')
+      : sh.closedBy === 'auto' ? '<span class="sh-badge warn">Auto clock-out</span>' : '<span class="sh-badge">Done</span>';
+    const flags = [];
+    if (sh.openedBy === 'admin') flags.push('Clocked in by you');
+    if (sh.closedBy === 'admin') flags.push('Clocked out by you');
+    if (sh.edited && sh.openedBy !== 'admin' && sh.closedBy !== 'admin') flags.push('Edited');
+    else if (sh.edited && /Edited by admin/.test(sh.notes || '')) flags.push('Edited');
+    if (sh.breakSecs) flags.push('Break ' + Math.round(sh.breakSecs / 60) + ' min');
+    return `<div class="jd-card sh-card${open ? ' open' : ''}${stale ? ' stale' : ''}">
+      <div class="jd-card-top">
+        <div style="min-width:0;">
+          <div class="jd-card-name">${piEsc(sh.name)}${sh.id ? ` <span class="sh-id">· ID ${piEsc(sh.id)}</span>` : ''}</div>
+          <div class="jd-card-address">${piEsc(sh.shift || 'Regular')} shift</div>
+        </div>
+        ${badge}
+      </div>
+      <div class="sh-times">
+        <div><span class="sh-k">Start</span><span class="sh-v">${shWhen(sh.clockInMs)}</span></div>
+        <div><span class="sh-k">Finish</span><span class="sh-v">${open ? '—' : shWhen(sh.clockOutMs)}</span></div>
+        <div><span class="sh-k">${open ? 'So far' : 'Worked'}</span><span class="sh-v">${shDur(secs)}</span></div>
+      </div>
+      ${shLocLine('Start at', sh.startAddress, sh.startLat, sh.startLng)}
+      ${open ? '' : shLocLine('Finish at', sh.endAddress, sh.endLat, sh.endLng)}
+      ${flags.length ? `<div class="sh-flags">${flags.map(f => `<span>${piEsc(f)}</span>`).join('')}</div>` : ''}
+      <div class="sh-actions">
+        ${open ? `<button class="jd-card-log-btn sh-primary" onclick="shOpen('out','${piEsc(sh.shiftId)}')">Clock out</button>` : ''}
+        <button class="jd-card-log-btn" onclick="shOpen('edit','${piEsc(sh.shiftId)}')">Edit</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('shSummary').innerHTML =
+    `<span><strong>${shifts.length}</strong> shift${shifts.length === 1 ? '' : 's'}</span>` +
+    (openCount ? `<span><strong>${openCount}</strong> on shift now</span>` : '') +
+    `<span><strong>${shDur(totalSecs)}</strong> worked</span>`;
+}
+
+// ── Locations: type a site/address and tap Find, or paste "lat, lng" ──
+function shSetLoc(side, address, lat, lng, note) {
+  shLocs[side] = { address: address || '', lat: lat === undefined || lat === null ? '' : String(lat), lng: lng === undefined || lng === null ? '' : String(lng) };
+  document.getElementById(side === 'start' ? 'shStartAddr' : 'shEndAddr').value = shLocs[side].address;
+  shShowLoc(side, note);
+}
+function shShowLoc(side, note) {
+  const el = document.getElementById(side === 'start' ? 'shStartRes' : 'shEndRes');
+  const L = shLocs[side];
+  if (note) { el.innerHTML = note; return; }
+  el.innerHTML = L.lat && L.lng
+    ? `GPS ${piEsc(L.lat)}, ${piEsc(L.lng)} · <a class="sh-map" href="https://maps.google.com/?q=${encodeURIComponent(L.lat + ',' + L.lng)}" target="_blank" rel="noopener">Check on map</a>`
+    : (L.address ? 'No GPS yet — tap Find to look this place up' : '');
+}
+function shLocTyped(side) {
+  const v = document.getElementById(side === 'start' ? 'shStartAddr' : 'shEndAddr').value;
+  shLocs[side].address = v;
+  const m = v.trim().match(/^(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/);
+  if (m) { shLocs[side].lat = (+m[1]).toFixed(6); shLocs[side].lng = (+m[2]).toFixed(6); }
+  else { shLocs[side].lat = ''; shLocs[side].lng = ''; }
+  shShowLoc(side);
+}
+async function shGeocode(q) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=au&q=' + encodeURIComponent(q), { signal: ctl.signal, headers: { 'Accept-Language': 'en' } });
+    const d = await r.json();
+    if (!d || !d[0]) return null;
+    return { lat: (+d[0].lat).toFixed(6), lng: (+d[0].lon).toFixed(6), label: d[0].display_name };
+  } catch (e) { return null; } finally { clearTimeout(t); }
+}
+async function shFind(side) {
+  const L = shLocs[side];
+  if (!L.address.trim()) return;
+  if (L.lat && L.lng) { shShowLoc(side); return; }
+  shShowLoc(side, 'Looking up…');
+  const g = await shGeocode(L.address);
+  if (!g) { shShowLoc(side, '<span class="sh-warn">Couldn\'t find that place — add the suburb, or paste GPS as “lat, lng”.</span>'); return; }
+  L.lat = g.lat; L.lng = g.lng;
+  shShowLoc(side);
+}
+
+// ── Modal ──
+function shOpen(mode, shiftId) {
+  shMode = mode;
+  shEditing = shiftId ? (shData.shifts || []).find(x => x.shiftId === shiftId) : null;
+  const sh = shEditing;
+  const err = document.getElementById('shModalErr'); err.hidden = true;
+  document.getElementById('shReason').value = '';
+  document.getElementById('shEmpFields').hidden = mode !== 'in';
+  document.getElementById('shStartBlock').hidden = mode === 'out';
+  document.getElementById('shEndBlock').hidden = false;
+  document.getElementById('shEndOpt').textContent = mode === 'out' ? '' : (sh && sh.status === 'closed' ? '' : '(blank = still working)');
+  const now = Date.now();
+
+  if (mode === 'in') {
+    document.getElementById('shModalTitle').textContent = 'Clock someone in';
+    document.getElementById('shModalSub').textContent = 'Start a shift for an employee who forgot. Leave Finish blank and their app picks up the shift as running, or add a finish time to record the whole shift.';
+    document.getElementById('shName').value = ''; document.getElementById('shId').value = '';
+    document.getElementById('shShift').value = 'Regular';
+    document.getElementById('shStart').value = shToInput(now);
+    document.getElementById('shEnd').value = '';
+    document.getElementById('shBreak').value = '';
+    shSetLoc('start', '', '', ''); shSetLoc('end', '', '', '');
+  } else if (mode === 'out') {
+    document.getElementById('shModalTitle').textContent = 'Clock out ' + sh.name;
+    document.getElementById('shModalSub').textContent = 'On shift since ' + shWhen(sh.clockInMs) + (sh.startAddress ? ' at ' + sh.startAddress : '') + '. Their app ends the shift too, within about 2 minutes.';
+    document.getElementById('shEnd').value = shToInput(now);
+    document.getElementById('shBreak').value = '';
+    shSetLoc('end', sh.startAddress, sh.startLat, sh.startLng);
+  } else {
+    document.getElementById('shModalTitle').textContent = 'Edit shift · ' + sh.name;
+    document.getElementById('shModalSub').textContent = sh.status === 'open'
+      ? 'Change the start time or location. Add a finish time to clock them out.'
+      : 'Fix the start, finish, break or locations. Worked hours are recalculated and the change is noted in the Sheet.';
+    document.getElementById('shStart').value = shToInput(sh.clockInMs);
+    document.getElementById('shEnd').value = sh.clockOutMs ? shToInput(sh.clockOutMs) : '';
+    document.getElementById('shBreak').value = sh.status === 'closed' ? String(Math.round((sh.breakSecs || 0) / 60)) : '';
+    shSetLoc('start', sh.startAddress, sh.startLat, sh.startLng);
+    if (sh.status === 'closed') shSetLoc('end', sh.endAddress, sh.endLat, sh.endLng);
+    else shSetLoc('end', sh.startAddress, sh.startLat, sh.startLng);
+  }
+  // Remember what each time box started with: untouched boxes keep their exact original time
+  ['shStart', 'shEnd'].forEach(id => { const el = document.getElementById(id); el.dataset.def = el.value; });
+  shDefaults = { start: mode === 'in' ? now : (sh ? sh.clockInMs : null), end: mode === 'out' ? null : (sh && sh.clockOutMs ? sh.clockOutMs : null) };
+  document.getElementById('shModal').classList.add('show');
+  setTimeout(() => { const f = document.getElementById(mode === 'in' ? 'shName' : mode === 'out' ? 'shEnd' : 'shStart'); if (f) f.focus(); }, 60);
+}
+function shClose() { document.getElementById('shModal').classList.remove('show'); shMode = null; shEditing = null; }
+function shFillId() {
+  const n = document.getElementById('shName').value.trim().toLowerCase();
+  const e = (shData.employees || []).find(x => x.name.toLowerCase() === n);
+  if (e && !document.getElementById('shId').value) document.getElementById('shId').value = e.id || '';
+}
+function shErr(msg) { const e = document.getElementById('shModalErr'); e.textContent = msg; e.hidden = false; }
+
+async function shSave() {
+  const btn = document.getElementById('shSaveBtn');
+  // A time box left as it opened keeps the exact original time (or "now", to the second)
+  const pick = (id, original) => {
+    const el = document.getElementById(id);
+    if (el.value && el.value === el.dataset.def) return original ? new Date(original).toISOString() : new Date().toISOString();
+    return shFromInput(el.value);
+  };
+  const start = pick('shStart', shDefaults.start);
+  const end = pick('shEnd', shDefaults.end);
+  const brk = document.getElementById('shBreak').value.trim();
+  const reason = document.getElementById('shReason').value.trim();
+  if (brk && (isNaN(+brk) || +brk < 0)) return shErr('Break must be a number of minutes.');
+  if (end && Date.parse(end) > Date.now() + 5 * 60000) return shErr('Finish time can\'t be in the future.');
+
+  // Look up any typed place that has no GPS yet
+  btn.classList.add('loading');
+  for (const side of ['start', 'end']) {
+    const L = shLocs[side];
+    if (L.address.trim() && !(L.lat && L.lng)) { const g = await shGeocode(L.address); if (g) { L.lat = g.lat; L.lng = g.lng; shShowLoc(side); } }
+  }
+
+  let params;
+  if (shMode === 'in') {
+    const name = document.getElementById('shName').value.trim();
+    if (!name) { btn.classList.remove('loading'); return shErr('Choose the employee.'); }
+    if (!start) { btn.classList.remove('loading'); return shErr('Set the start time.'); }
+    if (end && Date.parse(end) <= Date.parse(start)) { btn.classList.remove('loading'); return shErr('Finish must be after the start.'); }
+    params = { action: 'adminClockIn', name, id: document.getElementById('shId').value.trim(), shift: document.getElementById('shShift').value,
+      clockIn: start, clockOut: end, breakMins: brk,
+      address: shLocs.start.address, lat: shLocs.start.lat, lng: shLocs.start.lng,
+      endAddress: shLocs.end.address || shLocs.start.address, endLat: shLocs.end.address ? shLocs.end.lat : shLocs.start.lat, endLng: shLocs.end.address ? shLocs.end.lng : shLocs.start.lng,
+      reason };
+  } else if (shMode === 'out') {
+    if (!end) { btn.classList.remove('loading'); return shErr('Set the finish time.'); }
+    if (Date.parse(end) <= shEditing.clockInMs) { btn.classList.remove('loading'); return shErr('Finish must be after the start (' + shWhen(shEditing.clockInMs) + ').'); }
+    params = { action: 'adminClockOut', shiftId: shEditing.shiftId, clockOut: end, breakMins: brk,
+      address: shLocs.end.address, lat: shLocs.end.lat, lng: shLocs.end.lng, reason };
+  } else {
+    if (!start) { btn.classList.remove('loading'); return shErr('Set the start time.'); }
+    if (shEditing.status === 'closed' && !end) { btn.classList.remove('loading'); return shErr('Set the finish time.'); }
+    if (end && Date.parse(end) <= Date.parse(start)) { btn.classList.remove('loading'); return shErr('Finish must be after the start.'); }
+    params = { action: 'adminEditShift', shiftId: shEditing.shiftId, clockIn: start, clockOut: end, reason,
+      startAddress: shLocs.start.address, startLat: shLocs.start.lat, startLng: shLocs.start.lng };
+    if (shEditing.status === 'closed' || end) {
+      params.endAddress = shLocs.end.address; params.endLat = shLocs.end.lat; params.endLng = shLocs.end.lng;
+      params.breakMins = brk === '' ? '0' : brk;
+    }
+  }
+  try {
+    const r = await shApi(params);
+    const who = shMode === 'in' ? params.name : shEditing.name;
+    const msg = shMode === 'in' ? (end ? `Shift recorded for ${who}.` : `${who} is clocked in — their app will pick it up.`)
+      : shMode === 'out' ? `${who} clocked out · worked ${r.worked ? shDur(shHmsToSecs(r.worked)) : ''}.`
+      : (r.changed ? `Shift updated for ${who}.` : 'Nothing changed.');
+    shClose();
+    shToast(piEsc(msg));
+    await shLoad();
+  } catch (e) {
+    shErr(e.message);
+  } finally { btn.classList.remove('loading'); }
 }
 
 // loadClients removed — use refreshClients() instead
@@ -7482,7 +8886,7 @@ function exportPayPDF() {
   </tbody>
 </table>
 ${gstSummary}
-<div class="footer">PI Cleaning Services Pty Ltd &nbsp;·&nbsp; Pi Admin v3.1.5 &nbsp;·&nbsp; Pay Calculator Export</div>
+<div class="footer">PI Cleaning Services Pty Ltd &nbsp;·&nbsp; Pi Admin v3.2.0 &nbsp;·&nbsp; Pay Calculator Export</div>
 </body></html>`;
 
   const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -8533,7 +9937,10 @@ const DEV_SCRIPTS = [
     defaultUrl: () => GS_HARDCODED_URL },
   { key: 'invoices', title: 'Invoices script', sheet: 'Invoices sheet (separate)', codeEl: 'piInvoicesScriptCode',
     purpose: 'Runs your separate Invoices sheet only: overdue invoices, awaiting payment, Collection (last 30 days) and the invoices added when you log a job. It can’t read or change the Clients sheet.',
-    defaultUrl: () => INVOICES_URL }
+    defaultUrl: () => INVOICES_URL },
+  { key: 'employees', title: 'Employee Portal script', sheet: 'Employee clock-in sheet', codeEl: 'piEmployeeScriptCode',
+    purpose: 'Runs the Employee Portal sheet: clock-ins and clock-outs, GPS and Location Log, assigned jobs, supervisor codes, and the Shifts screen here (list shifts, clock employees in or out, fix times and locations). The admin passcode is not stored in this copy — set your own on the ADMIN_PASSCODE line before deploying.',
+    defaultUrl: () => EMP_SCRIPT_URL }
 ];
 const DEV_REMOVED = '__removed__';
 function devStoreKey(kind, key) { return 'pi_dev_' + kind + '_' + key; }
@@ -8617,7 +10024,7 @@ function devStartChange(key, kind) {
   devConfirm(
     `You're about to change the ${d.title} ${what} saved in this app.`,
     kind === 'url'
-      ? `The app will send all ${d.key === 'jobs' ? 'Jobs Done & client' : 'invoice'} data to the new link from now on. A wrong link stops that part of the app working until you restore the default.`
+      ? `The app will send all ${d.key === 'jobs' ? 'Jobs Done & client' : d.key === 'employees' ? 'shift' : 'invoice'} data to the new link from now on. A wrong link stops that part of the app working until you restore the default.`
       : `The code you save here replaces the copy kept in this app. It doesn't change the script in Google — you still paste and deploy it there.`,
     () => openDevEditor(key, kind));
 }
